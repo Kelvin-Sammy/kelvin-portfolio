@@ -17,81 +17,85 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50">
-      <nav className="mx-auto max-w-7xl mt-4 rounded-2xl border border-white/20 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl shadow-xl px-6 py-4">
+    <header className="fixed top-0 left-0 z-50 w-full px-3 sm:px-4">
+      <nav className="mx-auto mt-3 max-w-7xl rounded-2xl border border-slate-200/70 bg-white/90 px-4 py-3 shadow-lg backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/90 sm:px-6 sm:py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <a
-            href="/"
-            className="text-2xl font-extrabold tracking-tight text-blue-600"
+            href="#home"
+            className="text-xl font-extrabold tracking-tight text-blue-600 sm:text-2xl"
           >
             Kelvin<span className="text-cyan-500">.dev</span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden items-center gap-6 lg:flex">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="relative text-gray-700 dark:text-gray-300 font-medium transition hover:text-blue-600 after:absolute after:left-0 after:-bottom-1 after:h-[2px] after:w-0 after:bg-blue-600 after:transition-all hover:after:w-full"
+                className="relative text-sm font-medium text-gray-700 transition hover:text-blue-600 dark:text-gray-300"
               >
                 {link.name}
               </a>
             ))}
           </div>
 
-          {/* Right Side */}
-          <div className="hidden lg:flex items-center gap-4">
+          {/* Desktop Actions */}
+          <div className="hidden items-center gap-3 lg:flex">
             <ThemeToggle />
 
             <a
               href="/Kelvin_Musyoka_CV.pdf"
               download
-              className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-white font-semibold transition hover:bg-blue-700"
+              className="flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700"
             >
-              <Download size={18} />
+              <Download size={17} />
               Resume
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="lg:hidden"
-          >
-            {menuOpen ? (
-              <X className="w-7 h-7" />
-            ) : (
-              <Menu className="w-7 h-7" />
-            )}
-          </button>
+          {/* Mobile Actions */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <ThemeToggle />
+
+            <button
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle navigation menu"
+              className="rounded-xl p-2 text-slate-800 transition hover:bg-slate-100 dark:text-white dark:hover:bg-slate-800"
+            >
+              {menuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}
         {menuOpen && (
-          <div className="lg:hidden mt-6 flex flex-col gap-5 border-t border-gray-300 dark:border-slate-700 pt-5">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setMenuOpen(false)}
-                className="text-gray-700 dark:text-gray-300 hover:text-blue-600 transition"
-              >
-                {link.name}
-              </a>
-            ))}
-
-            <div className="flex items-center justify-between pt-2">
-              <ThemeToggle />
+          <div className="mt-4 border-t border-slate-200 pt-4 dark:border-slate-700 lg:hidden">
+            <div className="flex flex-col gap-1">
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-xl px-4 py-3 text-base font-medium text-gray-700 transition hover:bg-blue-50 hover:text-blue-600 dark:text-gray-300 dark:hover:bg-slate-800"
+                >
+                  {link.name}
+                </a>
+              ))}
 
               <a
                 href="/Kelvin_Musyoka_CV.pdf"
                 download
-                className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-white font-semibold transition hover:bg-blue-700"
+                onClick={() => setMenuOpen(false)}
+                className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white transition hover:bg-blue-700"
               >
                 <Download size={18} />
-                Resume
+                Download Resume
               </a>
             </div>
           </div>
